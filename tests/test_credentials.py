@@ -74,3 +74,15 @@ def test_wrong_password_does_not_log(caplog):
         assert verify_password("HelloWorld12346", hashed) is False
 
     assert caplog.records == []
+
+def test_exact_maxpassword():
+    password = "hefgakefbfaefageavefjgaeakvgesksvfhvwskjvfkjwavfjkwvfagfkavjhvwa"
+    assert len(password) == 64
+    hashed = hash_password(password)
+    assert verify_password(password, hashed) is True
+
+def test_exact_minpassword():
+    password = "Hidghniutvaskls"
+    assert len(password) == 15
+    hashed = hash_password(password)
+    assert verify_password(password, hashed) is True
