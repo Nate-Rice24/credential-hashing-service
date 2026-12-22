@@ -40,7 +40,7 @@ I chose Argon2id over PBKDF2 because PBKDF2's primary cost parameter is increasi
 | Memory (`m`)      | 65536 KiB | Controls memory used by each hash |
 | Time (`t`)        |         3 | Controls the number of passes     |
 | Parallelism (`p`) |         4 | Controls parallelism              |
-As a simplified memory-only illustration, 24 GB / 64 MiB is approximately 375 concurrent 64 MiB allocations. Actual password-cracking performance depends on the GPU architecture, implementation, parallelism, memory overhead, and other Argon2id parameters.
+As a simplified memory-only illustration, 24 GiB / 64 MiB is 384 concurrent 64 MiB allocations. Actual password-cracking performance depends on the GPU architecture, implementation, parallelism, memory overhead, and other Argon2id parameters.
 
 ### Password Policy
 In this system, I imposed a 15-character minimum and 64-character maximum as part of its password policy. The length policy — 15 minimum, 64 maximum- follows NIST SP 800-63B Rev 4 guidelines, and there are no complexity rules.
